@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Typing Speed Tester</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body>
+
+  <div class="container">
+    <h1>⌨️ Typing Speed Tester</h1>
+    <p class="subtitle">Measure your speed and accuracy</p>
+
+    <!-- Difficulty selector -->
+    <div class="controls">
+      <label for="difficulty">Difficulty:</label>
+      <select id="difficulty">
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+      <button id="newSentenceBtn">New Sentence</button>
+    </div>
+
+    <!-- Sentence display box -->
+    <div class="sentence-box" id="sentenceBox">
+      Press "New Sentence" to begin.
+    </div>
+
+    <!-- Typing area -->
+    <textarea
+      id="typingArea"
+      placeholder="Start typing here... press Space or Enter after each word"
+      disabled
+      rows="4"
+      spellcheck="false"
+      autocomplete="off"
+      autocorrect="off"
+      autocapitalize="off"
+    ></textarea>
+
+    <!-- Word feedback message -->
+    <div class="word-feedback" id="wordFeedback"></div>
+
+    <!-- Submit button (auto disabled — word-by-word handles flow) -->
+    <button id="submitBtn" disabled>Submit</button>
+
+    <!-- Results panel -->
+    <div class="results hidden" id="results">
+      <h2>Results</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">WPM</span>
+          <span class="stat-value" id="wpmVal">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Accuracy</span>
+          <span class="stat-value" id="accVal">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Errors</span>
+          <span class="stat-value" id="errVal">—</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Time</span>
+          <span class="stat-value" id="timeVal">—</span>
+        </div>
+      </div>
+      <p class="error-detail" id="errorDetail"></p>
+    </div>
+  </div>
+
+  <script src="/static/js/script.js"></script>
+</body>
+</html>
